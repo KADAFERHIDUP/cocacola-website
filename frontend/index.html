@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Rasa Coca-Cola · Proyek desain web Ahmad Umraithi</title>
+  <meta name="description" content="Pertunjukan rasa Coca-Cola dalam 3D: Original, Orange Vanilla, Diet Coke, Coffee, Vanilla, dan Energy. Proyek latihan desain web, bukan situs resmi.">
+  <meta name="theme-color" content="#F6D7D2">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/Boldonse-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="lewati" href="#galeri">Lewati pertunjukan</a>
+
+  <div id="pemuat" class="pemuat" role="status" aria-live="polite">
+    <span class="pemuat-teks">Menuang rasa…</span>
+    <span class="pemuat-jalur"><span id="pemuat-isi" class="pemuat-isi"></span></span>
+  </div>
+
+  <header class="kepala">
+    <a href="#rasa" class="logo" aria-label="Rasa Coca-Cola, ke awal">
+      <img class="logo-gelap" src="img/logo-gelap.png" alt="Coca-Cola" width="600" height="195">
+      <img class="logo-putih" src="img/logo-putih.png" alt="" width="600" height="195">
+    </a>
+    <button id="tombol-menu" class="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-utama">
+      <span class="garis-menu"></span><span class="sr">Menu</span>
+    </button>
+    <nav id="nav-utama" class="nav-utama" aria-label="Navigasi utama">
+      <a href="#rasa">Rasa</a>
+      <a href="#galeri">Semua rasa</a>
+      <a href="#favorit">Favoritmu</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rasa" class="pertunjukan" aria-label="Pertunjukan rasa">
+      <div class="panggung">
+        <div id="latar" class="latar"></div>
+        <div id="adegan" class="adegan-wadah"></div>
+        <canvas id="kanvas" class="kanvas" aria-hidden="true"></canvas>
+        <nav id="rel" class="rel" aria-label="Pilih rasa"></nav>
+        <p class="penghitung" aria-hidden="true"><span id="penghitung-ini">01</span> / <span id="penghitung-total">06</span></p>
+        <p class="petunjuk" aria-hidden="true">Gulir untuk mencicipi</p>
+      </div>
+    </section>
+
+    <section id="galeri" class="galeri">
+      <div class="lebar">
+        <h2 class="judul-bagian">Semua rasa</h2>
+        <p class="pengantar">Enam rasa dari satu resep yang sama. Pilih kartunya untuk melihatnya berputar di atas.</p>
+        <div id="galeri-grid" class="galeri-grid"></div>
+      </div>
+    </section>
+
+    <section id="favorit" class="favorit">
+      <div class="lebar favorit-isi">
+        <div>
+          <h2 class="judul-bagian">Rasa favoritmu?</h2>
+          <p class="pengantar" id="mode-backend">Memeriksa server…</p>
+          <form id="form-kesan" class="form-kesan" novalidate>
+            <fieldset>
+              <legend>Pilih satu rasa</legend>
+              <div id="pilih-rasa" class="pilih-rasa"></div>
+            </fieldset>
+            <label class="isian butuh-backend" hidden>
+              <span>Nama (boleh kosong)</span>
+              <input name="nama" type="text" maxlength="40" autocomplete="nickname">
+            </label>
+            <label class="isian butuh-backend" hidden>
+              <span>Kesan singkat (boleh kosong) <small id="sisa-huruf">0/280</small></span>
+              <textarea name="pesan" rows="3" maxlength="280"></textarea>
+            </label>
+            <label class="jebakan" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <button type="submit" class="tombol">Kirim pilihan</button>
+            <p id="status-form" class="status-form" role="status" aria-live="polite"></p>
+            <p class="catatan butuh-backend" hidden>Kesan baru tampil setelah dibaca admin. Satu kiriman per perangkat per hari.</p>
+          </form>
+        </div>
+        <div>
+          <div class="hasil">
+            <h3>Pilihan pengunjung <small id="total-suara"></small></h3>
+            <div id="hasil-favorit" class="hasil-favorit"></div>
+          </div>
+          <div id="bagian-kesan-publik" class="kesan-publik">
+            <h3>Kata mereka</h3>
+            <div id="daftar-kesan" class="daftar-kesan"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tentang" class="kaki">
+    <div class="lebar kaki-isi">
+      <div>
+        <p class="kaki-judul">Proyek latihan desain web</p>
+        <p>Dibuat oleh <b>Ahmad Umraithi</b> untuk belajar animasi 3D, transisi scroll, dan backend yang aman.</p>
+        <p class="sanggah">Website ini <b>bukan situs resmi</b> dan tidak berafiliasi dengan, disponsori, atau disetujui oleh The Coca-Cola Company. Coca-Cola, Diet Coke, logo, dan gambar produk adalah merek dagang milik pemiliknya dan dipakai di sini hanya sebagai bahan latihan. Untuk informasi resmi, kunjungi situs resmi Coca-Cola.</p>
+      </div>
+      <div>
+        <p class="kaki-judul">Kontak pembuat</p>
+        <ul class="kontak">
+          <li><a href="mailto:umraithi769@gmail.com">umraithi769@gmail.com</a></li>
+          <li><a href="https://github.com/KADAFERHIDUP" rel="noopener noreferrer" target="_blank">github.com/KADAFERHIDUP</a></li>
+        </ul>
+        <p class="kecil">Huruf: Boldonse &amp; Instrument Sans (SIL Open Font License). 3D: three.js.</p>
+        <p class="kecil">© <span id="tahun">2026</span> Ahmad Umraithi</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

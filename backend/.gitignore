@@ -1,0 +1,25 @@
+.env
+vendor/
+writable/*
+!writable/.gitkeep
+system/
+spark
+preload.php
+phpunit.dist.xml
+composer.json
+composer.lock
+LICENSE
+tests/
+env
+_ci4_base/
+# frontend disalin oleh installer, sumber aslinya di ../frontend
+public/index.html
+public/js/app.js
+public/js/api.js
+public/js/data.js
+public/js/produk3d.js
+public/css/style.css
+public/img/
+public/data/
+public/vendor/
+public/fonts/
